@@ -5,7 +5,9 @@
 TubeMaxx is a YouTube downloader with a clean, modern UI. Paste a link, pick a
 format and quality, download. No account, no login, no ads.
 
-> Powered by [IMAGLIN](https://imaglin.me/) — *Imagination Redefined.*
+**Open source** under the [AGPL-3.0](LICENSE) license — read the code, run
+it yourself, or help improve it. See the [changelog](CHANGELOG.md) for
+what changed and when.
 
 ---
 
@@ -73,6 +75,35 @@ each in its own terminal window.
 
 **You need first:** Python 3.11+, Node.js 18+, FFmpeg, and git.
 
+### Install the tools
+
+**Linux** (Debian/Ubuntu):
+
+```bash
+sudo apt update
+sudo apt install python3 python3-venv nodejs npm ffmpeg git
+```
+
+Fedora: `sudo dnf install python3 nodejs npm ffmpeg git` ·
+Arch: `sudo pacman -S python nodejs npm ffmpeg git`
+
+**macOS** (with [Homebrew](https://brew.sh)):
+
+```bash
+brew install python node ffmpeg git
+```
+
+**Windows** (PowerShell, with winget):
+
+```powershell
+winget install Python.Python.3.12 OpenJS.NodeJS.LTS Gyan.FFmpeg Git.Git
+```
+
+Close and reopen the terminal after installing on Windows, so the new
+commands are found.
+
+### Get the code
+
 ```bash
 git clone https://github.com/notdyingtoday/tubemaxx-web.git
 cd tubemaxx-web
@@ -82,13 +113,22 @@ cd tubemaxx-web
 
 In the first terminal:
 
+**Linux / macOS:**
+
 ```bash
 cd backend
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-# FFmpeg (and ffprobe) must be installed on the machine:
-#   sudo apt install ffmpeg
 .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+**Windows (PowerShell):**
+
+```powershell
+cd backend
+py -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
 Health check: <http://127.0.0.1:8000/api/health> — `status` is `ok` when yt-dlp
@@ -96,7 +136,8 @@ and FFmpeg are available, otherwise `degraded`.
 
 ### 2. Frontend — React + Vite (port 5173)
 
-In a second terminal (leave the backend running in the first one):
+In a second terminal (leave the backend running in the first one).
+Same commands on Linux, macOS and Windows:
 
 ```bash
 cd frontend
@@ -106,12 +147,6 @@ npm run dev
 
 Open <http://localhost:5173>. In dev mode `/api` is proxied to the backend on
 port 8000 (see `frontend/vite.config.js`).
-
-For a production build, point the frontend at your backend:
-
-```bash
-VITE_API_BASE_URL=https://your-backend.example.com npm run build
-```
 
 ### 3. Tests
 
@@ -150,26 +185,6 @@ ones for deployment:
 | `TUBEMAX_DATA_DIR` | Where download workspaces live. |
 
 Never commit `.env` — it is gitignored. `.env.example` only.
-
-## Deployment (Render)
-
-### Backend — Web Service
-
-- **Root Directory:** `backend`
-- **Environment:** Docker (uses `backend/Dockerfile`, which bundles Python,
-  yt-dlp, FFmpeg, FFprobe and Deno)
-- Set `TUBEMAX_ENVIRONMENT=production` and
-  `TUBEMAX_WEBSOCKET_ALLOWED_ORIGINS` to your frontend's exact HTTPS origin.
-- On the free plan the service spins down when idle, so the first request
-  after a pause can take a while — the frontend shows the backend as offline
-  until it wakes up.
-
-### Frontend — Static Site
-
-- **Root Directory:** `frontend`
-- **Build Command:** `npm install && npm run build`
-- **Publish Directory:** `dist`
-- **Environment variable:** `VITE_API_BASE_URL=https://<your-backend-host>`
 
 ## Project structure
 

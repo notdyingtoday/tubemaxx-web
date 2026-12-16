@@ -27,6 +27,14 @@ export const CHANGELOG = [
       },
       {
         kind: "changed",
+        text: "README now has run instructions for Linux, macOS and Windows.",
+      },
+      {
+        kind: "changed",
+        text: "Removed the Powered by IMAGLIN line — TubeMaxx is a personal open-source project now.",
+      },
+      {
+        kind: "changed",
         text: "Added a disclaimer: download only content you have the right to download.",
       },
     ],

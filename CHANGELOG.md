@@ -11,6 +11,10 @@ together.
 - **New:** Changelog screen inside the app — see what changed, and when.
 - **New:** README now explains how to run TubeMaxx locally from the
   terminal.
+- **Changed:** README now has run instructions for Linux, macOS and
+  Windows, and the old deployment section was removed.
+- **Changed:** Removed the "Powered by IMAGLIN" line — TubeMaxx is a
+  personal open-source project now, and the footer links to GitHub.
 - **Changed:** Added a disclaimer — download only content you have the
   right to download.
 
