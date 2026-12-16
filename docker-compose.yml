@@ -1,0 +1,18 @@
+# TubeMaxx backend (FastAPI + yt-dlp + FFmpeg) as a single container.
+# Build and run from the repository root:
+#   docker compose up --build -d
+#   docker compose logs -f backend
+# The API is then available at http://127.0.0.1:8000 (see backend/DOCKER.md
+# for the full Docker guide, including exposing it on a VPS).
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - tubemax-data:/var/lib/tubemax
+    environment:
+      TUBEMAX_ENVIRONMENT: development
+
+volumes:
+  tubemax-data:

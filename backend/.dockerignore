@@ -1,0 +1,28 @@
+# Never bake local configuration or secrets into the image.
+.env
+.env.*
+
+# Local virtual environment and Python caches.
+.venv/
+venv/
+**/__pycache__/
+**/*.py[cod]
+**/*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local media/job data can be many gigabytes.
+data/
+downloads/
+
+# Development-only files not needed at runtime.
+tests/
+requirements-dev.txt
+pyproject.toml
+README.md
+DOCKER.md
+.pytest-*/
+pytest-of-*/
