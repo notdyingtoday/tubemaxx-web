@@ -1,14 +1,10 @@
 import { useState } from "react";
-import { Bug, ChevronDown, MessageCircle, Send } from "lucide-react";
+import { Bug, ChevronDown, Code2 } from "lucide-react";
 
 // FAQ section shown at the bottom of the home screen: format guide,
-// privacy, limits, plus the Telegram/Reddit feedback buttons.
-//
-// Community links for feedback and bug reports. Fill these in once the
-// Telegram group/channel and subreddit exist; until then the compact
-// buttons show "Soon" instead of linking nowhere. Do NOT invent URLs here.
-const TELEGRAM_URL = null;
-const REDDIT_URL = null;
+// privacy, limits, plus a GitHub feedback button.
+const GITHUB_ISSUES_URL =
+  "https://github.com/notdyingtoday/tubemaxx-web/issues";
 
 function FormatGuideRow({ badge, isAudio, children }) {
   return (
@@ -278,23 +274,15 @@ export default function FaqSection() {
           Feedback &amp; bug reports
         </h3>
         <p className="mt-1.5 text-sm text-[var(--dim)]">
-          Found a bug or have an idea? Tell us on Telegram or Reddit — it helps
+          Found a bug or have an idea? Open an issue on GitHub — it helps
           make TubeMaxx better.
         </p>
-        <div className="mt-4 grid max-w-md grid-cols-2 gap-2.5">
+        <div className="mt-4 max-w-md">
           <FeedbackButton
-            href={TELEGRAM_URL}
-            icon={<Send className="h-4 w-4 text-[#229ed9]" aria-hidden />}
-            iconBoxClassName="bg-[var(--blue-tint)]"
-            title="Telegram"
-          />
-          <FeedbackButton
-            href={REDDIT_URL}
-            icon={
-              <MessageCircle className="h-4 w-4 text-[#ff4500]" aria-hidden />
-            }
-            iconBoxClassName="bg-[var(--orange-tint)]"
-            title="Reddit"
+            href={GITHUB_ISSUES_URL}
+            icon={<Code2 className="h-4 w-4" aria-hidden />}
+            iconBoxClassName="bg-[var(--violet-tint)]"
+            title="GitHub Issues"
           />
         </div>
       </div>

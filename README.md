@@ -24,8 +24,7 @@ what changed and when.
   your device, with a light/dark toggle)
 - 📱 **Responsive** — the same UI on phone and desktop, full-width on large
   screens
-- ❓ **Built-in FAQ** — which format to pick, limits, and privacy, plus
-  feedback links (Telegram / Reddit — coming soon)
+- ❓ **Built-in FAQ** — format guide, limits, and privacy
 - ♿ **Accessible** — keyboard-operable controls, visible focus styles, screen
   reader labels and live download-status announcements, reduced-motion support
 - 🔒 **Private by design** — no sign-up, no tracking, no data sold or shared
@@ -159,33 +158,6 @@ cd backend && python -m pytest tests -m "not integration"   # fast unit tests
 Integration tests in `backend/tests/integration/` hit the real YouTube
 network and are skipped by default in the command above.
 
-## Configuration
-
-### Frontend
-
-| Variable | Purpose |
-| -------- | ------- |
-| `VITE_API_BASE_URL` | Backend base URL baked in at build time. Empty means same-origin (used with the Vite dev proxy). |
-| `VITE_TELEGRAM_URL` / `VITE_REDDIT_URL` | Community links shown in the FAQ feedback buttons. Unset = the buttons show "Soon" and stay disabled. Never invent a URL here. |
-| `VITE_FEEDBACK_URL` / `VITE_FEEDBACK_EMAIL` | Optional feedback destination. |
-| `VITE_SUPPORT_URL` / `VITE_SUPPORT_EMAIL` | Optional support / donation destination. |
-
-### Backend
-
-Copy `backend/.env.example` to `backend/.env` and adjust. All variables use
-the `TUBEMAX_` prefix — see the example file for the full list. The important
-ones for deployment:
-
-| Variable | Purpose |
-| -------- | ------- |
-| `TUBEMAX_ENVIRONMENT` | `development` or `production`. |
-| `TUBEMAX_WEBSOCKET_ALLOWED_ORIGINS` | Exact origins allowed for live download progress. **In production this must list your frontend's HTTPS origin** — the dev defaults only allow `http://localhost:5173`. |
-| `TUBEMAX_TOOL_TIMEOUT_SECONDS` | How long the yt-dlp health probe may take (raise this on slow/free hosting — the default 5s can report `degraded` on a cold instance). |
-| `TUBEMAX_DOWNLOAD_RETENTION_SECONDS` | How long finished files are kept for saving (default 24h). |
-| `TUBEMAX_DATA_DIR` | Where download workspaces live. |
-
-Never commit `.env` — it is gitignored. `.env.example` only.
-
 ## Project structure
 
 ```
@@ -221,8 +193,8 @@ tubemaxx-web/
 
 ## Feedback & bug reports
 
-Found a bug or want a feature? Tell us on Telegram or Reddit — the links live
-in the FAQ section of the app. (Community links coming soon.)
+Found a bug or want a feature? Open an issue on
+[GitHub](https://github.com/notdyingtoday/tubemaxx-web/issues).
 
 ## Disclaimer
 
