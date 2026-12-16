@@ -4,6 +4,7 @@
 import {
   ChevronLeft,
   CircleHelp,
+  History,
   Moon,
   Settings,
   Sun,
@@ -16,6 +17,7 @@ export default function Header({
   onToggleTheme,
   onOpenSettings,
   onOpenFaq,
+  onOpenChangelog,
 }) {
   return (
     <header className="flex items-center gap-2 py-4">
@@ -45,6 +47,14 @@ export default function Header({
         className="ml-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[var(--text-soft)] active:bg-[var(--violet-tint)]"
       >
         <CircleHelp className="h-6 w-6" strokeWidth={2} aria-hidden />
+      </button>
+      <button
+        type="button"
+        aria-label="Changelog"
+        onClick={onOpenChangelog}
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[var(--text-soft)] active:bg-[var(--violet-tint)]"
+      >
+        <History className="h-6 w-6" strokeWidth={2} aria-hidden />
       </button>
       <button
         type="button"

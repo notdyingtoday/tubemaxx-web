@@ -65,11 +65,22 @@ best on big screens but the files are much larger.
 - The link you paste is used only to fetch the file you asked for.
 - Your theme choice stays on your own device (localStorage).
 
-## Run it yourself
+## Run it yourself (locally, from the terminal)
 
 This repo is the **web/server version** — no desktop software needed.
+You run two things on your own machine: the backend and the frontend,
+each in its own terminal window.
+
+**You need first:** Python 3.11+, Node.js 18+, FFmpeg, and git.
+
+```bash
+git clone https://github.com/notdyingtoday/tubemaxx-web.git
+cd tubemaxx-web
+```
 
 ### 1. Backend — FastAPI + yt-dlp + FFmpeg (port 8000)
+
+In the first terminal:
 
 ```bash
 cd backend
@@ -84,6 +95,8 @@ Health check: <http://127.0.0.1:8000/api/health> — `status` is `ok` when yt-dl
 and FFmpeg are available, otherwise `degraded`.
 
 ### 2. Frontend — React + Vite (port 5173)
+
+In a second terminal (leave the backend running in the first one):
 
 ```bash
 cd frontend

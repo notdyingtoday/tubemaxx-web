@@ -43,6 +43,7 @@ import { THEMES, loadSavedTheme } from "./lib/themes";
 import HomeScreen from "./screens/HomeScreen.jsx";
 import OptionsScreen from "./screens/OptionsScreen.jsx";
 import SettingsScreen from "./screens/SettingsScreen.jsx";
+import ChangelogScreen from "./screens/ChangelogScreen.jsx";
 
 export function App() {
   // Which screen is showing: "home", "options" or "settings".
@@ -171,6 +172,10 @@ export function App() {
     window.scrollTo({
       top: 0,
     });
+  }
+  function openChangelog() {
+    goToScreen("changelog");
+    window.scrollTo({ top: 0 });
   }
   function openFaq() {
     goToScreen("home");
@@ -666,12 +671,15 @@ export function App() {
               ? () => goToScreen("home")
               : screen === "settings"
                 ? () => goToScreen(screenBeforeSettings)
+                : screen === "changelog"
+                  ? () => goToScreen("home")
                 : null
           }
           isDarkTheme={currentTheme.mode === "dark"}
           onToggleTheme={toggleTheme}
           onOpenSettings={openSettings}
           onOpenFaq={openFaq}
+          onOpenChangelog={openChangelog}
         />
         {saveNotice ? (
           <div
@@ -698,7 +706,9 @@ export function App() {
             <p>{healthState?.error ?? "Download backend is offline."}</p>
           </div>
         ) : null}
-        {screen === "settings" ? (
+        {screen === "changelog" ? (
+          <ChangelogScreen />
+        ) : screen === "settings" ? (
           <SettingsScreen selectedThemeId={theme} onSelectTheme={selectTheme} />
         ) : screen === "home" ? (
           <HomeScreen
